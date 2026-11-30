@@ -400,7 +400,7 @@ sub Data {
         'Angezeigte Dynamische Felder im FAQ Zoom-Bildschirm des öffentlichen Bereichs. ';
     $Self->{Translation}->{'Edit this FAQ'} = 'FAQ bearbeiten';
     $Self->{Translation}->{'Enable multiple languages on FAQ module.'} = 'Multiple Sprachen im FAQ-Modul aktivieren.';
-    $Self->{Translation}->{'Enable service assignment for FAQs.'} = '';
+    $Self->{Translation}->{'Enable service assignment for FAQs.'} = 'Aktiviert die Service-Zuweisung für FAQs.';
     $Self->{Translation}->{'Enable the related article feature for the customer frontend.'} =
         'Aktivieren Sie die zugehörige Artikelfunktion für das Kunden-Frontend.';
     $Self->{Translation}->{'Enable voting mechanism on FAQ module.'} = 'Bewertungs-Mechanismus im FAQ-Modul aktivieren.';
