@@ -230,27 +230,30 @@ sub Run {
             $Profile = 'last-search';
         }
 
-        my $SessionObject = $Kernel::OM->Get('Kernel::System::AuthSession');
+        # Store last overview screen (for back menu action) but only if the FAQ search is not shown as overlay.
+        if ( !$Nav || $Nav ne 'None' ) {
 
-        # Store last overview screen.
-        my $URL = "Action=AgentFAQSearchSmall;Subaction=Search"
-            . ";Profile=" . $LayoutObject->LinkEncode($Profile)
-            . ";SortBy=" . $LayoutObject->LinkEncode($SortBy)
-            . ";OrderBy=" . $LayoutObject->LinkEncode($OrderBy)
-            . ";TakeLastSearch=1"
-            . ";StartHit=" . $LayoutObject->LinkEncode($StartHit)
-            . ";Nav=$Nav";
+            my $SessionObject = $Kernel::OM->Get('Kernel::System::AuthSession');
 
-        $SessionObject->UpdateSessionID(
-            SessionID => $Self->{SessionID},
-            Key       => 'LastScreenOverview',
-            Value     => $URL,
-        );
-        $SessionObject->UpdateSessionID(
-            SessionID => $Self->{SessionID},
-            Key       => 'LastScreenView',
-            Value     => $URL,
-        );
+            my $URL = "Action=AgentFAQSearchSmall;Subaction=Search"
+                . ";Profile=" . $LayoutObject->LinkEncode($Profile)
+                . ";SortBy=" . $LayoutObject->LinkEncode($SortBy)
+                . ";OrderBy=" . $LayoutObject->LinkEncode($OrderBy)
+                . ";TakeLastSearch=1"
+                . ";StartHit=" . $LayoutObject->LinkEncode($StartHit)
+                . ";Nav=$Nav";
+
+            $SessionObject->UpdateSessionID(
+                SessionID => $Self->{SessionID},
+                Key       => 'LastScreenOverview',
+                Value     => $URL,
+            );
+            $SessionObject->UpdateSessionID(
+                SessionID => $Self->{SessionID},
+                Key       => 'LastScreenView',
+                Value     => $URL,
+            );
+        }
 
         # Save search profile (under last-search or real profile name).
         $SaveProfile = 1;
